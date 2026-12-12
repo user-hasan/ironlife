@@ -20,6 +20,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned so CI matches the local-first team toolchain
+          # (see docs/DEVELOPMENT_GUIDE.md). Bump deliberately, as its own PR.
+          flutter-version: 3.47.8
           cache: true
 
       - name: Install dependencies
