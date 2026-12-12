@@ -5,7 +5,7 @@ IRONLIFE is **local-first**: each developer clones the repository to their own c
 ## Prerequisites (install locally)
 
 - Git
-- Flutter **stable** (includes Dart) — verify with `flutter doctor`
+- Flutter **3.47.8 stable** (includes Dart 3.13.7) — verify with `flutter --version` / `flutter doctor`. CI pins this exact version (`.github/workflows/flutter_ci.yml`); use the same version locally so `flutter analyze`/`flutter test` match CI exactly. Upgrade it deliberately as its own PR.
 - Android Studio with an Android emulator/SDK (for Android) **or** Xcode on macOS (for iOS)
 - GitHub CLI (`gh`) authenticated via `gh auth login` — never store tokens in the repo
 
