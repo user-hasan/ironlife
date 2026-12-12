@@ -1,64 +1,57 @@
-# Git Workflow — Local-First Team Development
+# Git Workflow — Local-First (TARAWAH-style)
 
-## Principle: Local-First
+## Principle: All Development Is Local
 
-IRONLIFE is developed **locally on each developer's own computer**:
+IRONLIFE is developed entirely on each developer's own computer:
 
 ```text
-Developer A local copy → GitHub (central remote) → Developer B local copy
+Developer local copy → GitHub (central catalog/remote) → Teammate local copy
 ```
 
-- GitHub is **only** the central repository for version control, code sharing/synchronization, branch management, Pull Requests, and code reviews.
-- Every developer clones the repo, installs Flutter locally, runs/tests on their own device or emulator, works on their own branch, then pushes.
-- **Never** require a shared remote desktop, cloud IDE, shared working directory, or GitHub Codespaces as the development environment.
-- Never commit generated build files, local IDE state (`.idea/`, `.vscode/`, `*.iml`), or personal environment files (`.env*`, `local.properties`, keystores). These are covered by `.gitignore`.
-- Never overwrite another developer's work. Always pull the latest `develop` before starting new work.
+- Every developer clones the repo once, installs Flutter locally, and runs/tests/builds locally (emulator/device).
+- GitHub is **only** the central project catalog and version-control remote: hosting, Milestones, Issues, Labels, assignments, branches, Pull Requests, reviews, and synchronized committed source code.
+- **Never** develop through GitHub's web editor, GitHub Codespaces, a shared cloud IDE, or a remote server. No GitHub Actions is used in the current stage; all checks run locally.
+- Never commit generated build files, local IDE state (`.idea/`, `.vscode/`, `*.iml`), or personal files (`.env*`, `local.properties`, keystores) — covered by `.gitignore`.
+- Never overwrite a teammate's work. Pull the latest `main` before starting any task.
 
 ## Branches
 
 | Branch | Purpose |
 |---|---|
-| `main` | Stable, production-ready. Protected. No direct pushes. |
-| `develop` | Team integration branch. All feature PRs target `develop`. |
-| `feature/<short-name>` | New feature work, branched from `develop`. |
-| `fix/<short-name>` | Bug fixes, branched from `develop`. |
+| `main` | The stable shared branch and only integration target. Never commit directly to it. |
+| `feature/IL-XX-<slug>` | One dedicated branch per Issue (e.g. `feature/IL-01-foundation-workflow-correction`), branched from the latest `main`. |
+| `fix/IL-XX-<slug>` | Fixes for an Issue, same rule. |
+
+`develop` exists from the earlier setup and is **preserved frozen**: it is not used, not merged, and not deleted. PR #1 (`develop → main`, opened under the old setup) stays open until IL-01 is merged into `main` and its useful content is verified to be superseded; it is then closed **without merging** (decision D1 — after IL-01 lands, as a separate reviewed step).
 
 ## One-Time Setup (per developer)
 
 ```bash
-# Install Git and Flutter locally first, then authenticate GitHub CLI safely:
+# Install Git + Flutter locally, then authenticate GitHub CLI safely:
 gh auth login
 gh auth status
 
-# Clone YOUR local copy:
-git clone https://github.com/<owner>/ironlife.git
+# Clone YOUR local copy once:
+git clone https://github.com/user-hasan/ironlife.git
 cd ironlife
-
-# Configure your local identity (once):
 git config user.name "Your Name"
 git config user.email "you@example.com"
 ```
 
-> Never paste a password or Personal Access Token into chat, code, or committed files. Use `gh auth login` (browser/keyring flow).
+> Never paste passwords or Personal Access Tokens into chat, code, or committed files. Use `gh auth login`.
 
 ## Daily Workflow — Exact Commands
 
-### 1. Sync with the latest `develop` before starting work
+### 1. Sync `main` and create the task branch
 
 ```bash
-git switch develop
-git pull origin develop
+git status
+git switch main
+git pull origin main
+git switch -c feature/IL-01-foundation-workflow-correction
 ```
 
-### 2. Create your work branch
-
-```bash
-git switch -c feature/add-workout-history
-# or for a fix:
-git switch -c fix/navigation-back-stack
-```
-
-### 3. Work locally, run, and test
+### 2. Work and verify locally
 
 ```bash
 cd apps/mobile
@@ -67,87 +60,42 @@ flutter run
 dart format .
 flutter analyze
 flutter test
+cd ../..
 ```
 
-### 4. Commit (Conventional Commits)
+### 3. Commit only task-relevant files (Conventional Commits)
 
 ```bash
 git status
-git add <changed-files>
-git commit -m "feat: add workout history screen"
+git add <specific-files>
+git diff --cached
+git commit -m "docs: correct foundation workflow documentation"
 ```
 
-Formats: `feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:` — e.g. `feat: add application foundation`, `fix: resolve navigation issue`, `docs: update development guide`, `chore: configure project structure`, `test: add initial widget tests`.
-
-### 5. Push your branch
+### 4. Push the branch and open a PR into `main`
 
 ```bash
-git push -u origin feature/add-workout-history
+git push -u origin feature/IL-01-foundation-workflow-correction
+gh pr create --base main --head feature/IL-01-foundation-workflow-correction \
+  --title "docs: IL-01 correct foundation workflow" \
+  --body "Summary, local check evidence, screenshots/video for UI work."
 ```
 
-### 6. Open a Pull Request into `develop`
+### 5. Review and merge
+
+- The project lead (عبدالرحمن الزبيدي) reviews every PR; عزام أحمد reviews visual aspects of integration PRs. PRs merge only after review approval. There is no CI gate currently — the PR must include local check evidence instead.
+- After merge, everyone syncs before the next task:
 
 ```bash
-gh pr create --base develop --head feature/add-workout-history \
-  --title "feat: add workout history screen" \
-  --body "Summary, screenshots/video for UI changes, and test evidence."
+git switch main
+git pull origin main
+git branch -d feature/IL-01-foundation-workflow-correction
 ```
 
-Or use the GitHub web UI: **Pull requests → New pull request → base: `develop` ← compare: your branch**.
+## Safety Rules
 
-### 7. Code review (reviewer)
-
-- Review the diff on GitHub; check scope, tests, and CI status.
-- Comment / request changes on the PR. **Never push directly to someone else's feature branch without agreeing.**
-- Author addresses requested changes locally, commits, and pushes again:
-
-```bash
-git add <changed-files>
-git commit -m "fix: address review feedback on history screen"
-git push
-```
-
-### 8. Merge into `develop`
-
-- Merge only after approval **and** green CI (`flutter_ci`).
-- Use a merge commit (or squash, per team agreement at the time) from the GitHub PR UI.
-- After merge, sync your local copy:
-
-```bash
-git switch develop
-git pull origin develop
-git branch -d feature/add-workout-history
-```
-
-## Releasing: `develop` → `main`
-
-- `main` only receives tested, stable code from `develop` (release PRs).
-- Promote `develop` to `main` by opening a **Pull Request `develop` → `main`**, with review and green CI, at release time.
-- Tag releases on `main` (e.g. `git tag v1.0.0 && git push origin v1.0.0`).
-
-## Pulling Teammates' Work
-
-```bash
-git switch develop
-git pull origin develop
-cd apps/mobile
-flutter pub get
-```
-
-This is how Developer B receives Developer A's merged changes: **A pushes → GitHub → B pulls**.
-
-## Conflict Safety Rules
-
-- Pull `develop` at the start of every work session; push small, frequent commits.
-- Resolve conflicts **locally on your own copy**, test, then push — never force-push shared branches.
-- If unsure whose change you would overwrite, stop and ask in the PR/team channel first.
-
-## Branch Protection for `main` (GitHub Settings)
-
-Recommended rules (Settings → Branches → Add rule for `main`):
-
-- Require a Pull Request before merging (no direct pushes).
-- Require approvals from other team members.
-- Require status checks (`flutter_ci`) to pass before merging.
-- Block force pushes and branch deletion.
-- Apply the same PR requirement to `develop` if the plan allows it.
+- Never work directly on `main`.
+- Never run destructive commands automatically (`git reset --hard`, `git clean`, force-push, branch deletion, unreviewed merges).
+- Before any commit/push: inspect `git status` and `git diff`, stage only relevant files, and check for secrets/`.env` files.
+- Preserve uncommitted local work; if a pull would overwrite it, stop and commit/stash deliberately first.
+- Branch protection for `main` (no direct pushes, PR + review required, no force-push/deletion) is the target setting in GitHub Settings → Branches; enable it when the plan allows, otherwise enforce it by team discipline.

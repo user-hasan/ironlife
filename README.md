@@ -34,7 +34,7 @@ See [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) for the exact synchronization
 | Backend (later) | Supabase / PostgreSQL |
 | Local storage & sync (later) | Drift + SQLite |
 | Tests | Flutter Test |
-| CI | GitHub Actions |
+| Quality checks | Local: `dart format`, `flutter analyze`, `flutter test` (no CI in the current stage) |
 | Crash reporting (later) | Sentry or Crashlytics |
 
 ## Project Structure
@@ -70,12 +70,12 @@ Prerequisites: [Flutter (stable)](https://docs.flutter.dev/get-started/install) 
 
 ```bash
 # 1. Clone on your own machine and enter the repository
-git clone https://github.com/<owner>/ironlife.git
+git clone https://github.com/user-hasan/ironlife.git
 cd ironlife
 
-# 2. Always sync with develop before starting new work
-git switch develop
-git pull origin develop
+# 2. Always sync with main before starting new work
+git switch main
+git pull origin main
 
 # 3. Install mobile dependencies (run inside the Flutter app folder)
 cd apps/mobile
@@ -103,15 +103,14 @@ iOS builds cannot be produced on Windows.
 
 ## Git Workflow (Summary)
 
-- `main` — stable, protected, production-ready only.
-- `develop` — integration branch for the team.
-- `feature/*`, `fix/*` — work branches, always from `develop`.
-- Conventional Commits, Pull Requests into `develop`, code review before merge.
+- `main` — the stable shared branch and only integration target; never commit directly to it.
+- `feature/IL-XX-<slug>`, `fix/IL-XX-<slug>` — one dedicated branch per task, always from the latest `main`.
+- Conventional Commits, Pull Requests into `main`, lead review before merge. (`develop` is preserved frozen from the earlier setup and is not used.)
 
 Full commands: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md).
 
 ## Current Development Status
 
 - ✅ Repository structure and Flutter foundation (Riverpod, go_router, Material 3 theme, EN/AR localization, splash + placeholder home + foundation settings).
-- ✅ Automated checks: `dart format`, `flutter analyze`, `flutter test`, GitHub Actions CI.
-- ⏳ Feature modules, Supabase backend, Drift local storage, admin web: **planned, not implemented**.
+- ✅ Local checks: `dart format`, `flutter analyze`, `flutter test` (run locally; no GitHub Actions in the current stage).
+- ⏳ Feature modules, backend (decision-gated, IL-23), local storage/sync, admin web: **planned, not implemented**. Roadmap: V0.1 Prototype → V0.5 Private Alpha → V0.9 Closed Beta → V1.0 Public Release → V1.1–V1.5 → V2.0 → V3.0 (see `docs/ROADMAP.md`).
