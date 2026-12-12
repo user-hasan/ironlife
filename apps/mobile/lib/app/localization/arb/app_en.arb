@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "appTitle": "IRONLIFE",
+  "splashTagline": "Smart Fitness & Training Platform",
+  "continueLabel": "Continue",
+  "homeTitle": "IRONLIFE",
+  "homeUnderDevelopment": "The app is under development",
+  "homeUnderDevelopmentMessage": "The foundation is ready. Features will be built incrementally on separate branches.",
+  "openSettings": "Settings",
+  "settingsTitle": "Settings",
+  "themeLabel": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageLabel": "Language",
+  "languageEnglish": "English",
+  "languageArabic": "العربية",
+  "settingsNote": "These foundation preferences are kept in memory for now and will be persisted in a later step."
+}

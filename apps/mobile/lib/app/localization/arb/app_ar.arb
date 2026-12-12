@@ -1,0 +1,19 @@
+{
+  "@@locale": "ar",
+  "appTitle": "IRONLIFE",
+  "splashTagline": "منصة ذكية للتمارين والتغذية وتتبع التقدم",
+  "continueLabel": "متابعة",
+  "homeTitle": "IRONLIFE",
+  "homeUnderDevelopment": "التطبيق قيد التطوير",
+  "homeUnderDevelopmentMessage": "أساس التطبيق جاهز. ستُبنى الميزات تدريجياً على فروع منفصلة.",
+  "openSettings": "الإعدادات",
+  "settingsTitle": "الإعدادات",
+  "themeLabel": "المظهر",
+  "themeSystem": "النظام",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "languageLabel": "اللغة",
+  "languageEnglish": "English",
+  "languageArabic": "العربية",
+  "settingsNote": "تفضيلات الأساس هذه محفوظة في الذاكرة حالياً وسيتم حفظها دائماً في خطوة لاحقة."
+}

@@ -1,0 +1,73 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ / Android Studio / VS Code (local developer state - never commit)
+*.iml
+*.ipr
+*.iws
+.idea/
+**/.idea/
+.vscode/
+
+# Flutter / Dart / Pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+**/.dart_tool/
+.flutter-plugins-dependencies
+**/.flutter-plugins-dependencies
+.pub-cache/
+**/.pub-cache/
+.pub/
+**/.pub/
+build/
+**/build/
+coverage/
+.widget_preview/
+**/.widget_preview/
+
+# Symbolication / obfuscation
+app.*.symbols
+app.*.map.json
+
+# Android build artifacts and local configuration
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/local.properties
+local.properties
+key.properties
+**/key.properties
+*.keystore
+*.jks
+
+# iOS generated / local
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+
+# Secrets and personal environment files - never commit real values
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.local
+
+# Supabase / node (admin web, created later)
+supabase/.branches/
+supabase/.temp/
+**/node_modules/
+**/.next/
