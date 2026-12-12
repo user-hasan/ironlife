@@ -48,8 +48,10 @@ git config user.email "you@example.com"
 git status
 git switch main
 git pull origin main
-git switch -c feature/IL-01-foundation-workflow-correction
+git switch -c feature/IL-XX-short-task-name
 ```
+
+Each member replaces `IL-XX` with their own task number (e.g. `feature/IL-07-typography-system` for IL-07) and `<short-task-name>` with a short English slug for that task.
 
 ### 2. Work and verify locally
 
