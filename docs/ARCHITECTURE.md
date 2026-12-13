@@ -52,10 +52,13 @@ Rules:
 
 ## Future Integrations (documented, not installed)
 
-- **Supabase / PostgreSQL**: backend data, auth, storage, edge functions. Placeholder folders in repo-root `supabase/` (`migrations/`, `functions/`, `tests/`). No Supabase SDK or project exists yet; add the dependency only when the first backend feature is implemented, wiring it under `core/network/`.
-- **Drift + SQLite**: local-first storage and offline sync under `core/storage/`. Not installed yet.
+Backend direction is gated by an explicit decision task (IL-23) before any real data integration; no backend project exists yet.
+
+- **Backend (decision pending)**: PostgreSQL-class backend for data/auth/storage is the direction, with Supabase as the **first candidate to evaluate** (cost, security, scalability, developer access — decision D4), not a preconcluded choice. Placeholder folders in repo-root `supabase/` (`migrations/`, `functions/`, `tests/`) stay empty until that decision is approved. The decision must settle: auth methods/sessions, data model & content ownership, access rules (RLS), media storage, environments/secrets, backups/retention, and privacy/export/deletion behavior (JSON export initially; deletion of personal data; backup-retention wording must match the chosen provider — no unguaranteed promises, D9).
+- **Local storage & sync (decision pending, IL-24)**: offline behavior, conflict resolution, and migrations must be decided before integrations persist user data. Drift/SQLite under `core/storage/` is a candidate only; not installed.
+- **Content management (V1.0)**: structured data files with controlled import/publish for exercises/foods — deliberately **not** a full Admin Web in V1.0 (D5); `apps/admin_web/` remains a placeholder README and is reconsidered in V1.1+.
 - **Crash reporting**: Sentry or Crashlytics later; initialize from `main.dart` bootstrap only when keys (via secure config, never committed) are available.
-- **Admin web**: `apps/admin_web/` is a placeholder README only; no Next.js (or other) project is created in the foundation phase.
+- **iOS**: configuration support is preserved from the start; final iOS verification/signing happens on macOS + Xcode when available (D8) — never claim it done without that environment.
 
 ## Responsive & Safe-Area Conventions
 
@@ -70,7 +73,11 @@ ironlife/
 ├── apps/admin_web/  # placeholder
 ├── supabase/        # placeholder (migrations/functions/tests)
 ├── docs/
-└── .github/         # CI workflow + templates
+└── .github/         # Issue/PR templates (no CI workflows in the current stage — D2)
 ```
 
 The Flutter project that Android Studio created was **moved** (not recreated) to `apps/mobile/`, preserving its Android and iOS configuration. Application/bundle ID unified to `com.ironlife.app`.
+
+## Ownership Boundaries (summary)
+
+Technical foundation, routing/provider wiring, platform config, backend/data and releases: عبدالرحمن الزبيدي. Visual identity, Design System values and every `presentation/` screen/component: عزام أحمد. Full rules: `TEAM_RESPONSIBILITIES.md`.

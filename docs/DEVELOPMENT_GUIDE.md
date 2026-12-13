@@ -5,17 +5,17 @@ IRONLIFE is **local-first**: each developer clones the repository to their own c
 ## Prerequisites (install locally)
 
 - Git
-- Flutter **stable** (includes Dart) — verify with `flutter doctor`
+- Flutter **3.47.8 stable** (includes Dart 3.13.7) — verify with `flutter --version` / `flutter doctor`. All checks run **locally** (no GitHub Actions in the current stage).
 - Android Studio with an Android emulator/SDK (for Android) **or** Xcode on macOS (for iOS)
 - GitHub CLI (`gh`) authenticated via `gh auth login` — never store tokens in the repo
 
 ## First-Time Setup
 
 ```bash
-git clone https://github.com/<owner>/ironlife.git
+git clone https://github.com/user-hasan/ironlife.git
 cd ironlife
-git switch develop
-git pull origin develop
+git switch main
+git pull origin main
 
 cd apps/mobile
 flutter pub get
@@ -54,7 +54,7 @@ flutter analyze
 flutter test
 ```
 
-CI (`.github/workflows/flutter_ci.yml`) runs the same checks on every PR/push to `main`/`develop`.
+There is no CI in the current stage: attach the output of these local checks as evidence in your Pull Request instead.
 
 ## Localization
 
