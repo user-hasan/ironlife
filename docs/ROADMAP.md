@@ -2,13 +2,13 @@
 
 > Honest status: the technical foundation exists locally; features are planned, not built. This roadmap is the approved direction (decisions D1–D10). Detail: `DEVELOPMENT_PHASES.md`.
 
-## Foundation (implemented, being corrected under IL-01)
+## Foundation (implemented; IL-01 correction merged)
 
 - [x] Flutter project preserved and moved to `apps/mobile/` (Android + iOS intact, ID `com.ironlife.app`); iOS final verification deferred until macOS/Xcode (D8)
 - [x] Modular monolith structure (`app/`, `core/`, `features/`); Riverpod + go_router + Material 3 (light/dark)
 - [x] EN/AR localization scaffold (ARB + `gen_l10n`); theme/locale in-memory (persistence later)
 - [x] Placeholder splash/home/settings screens; widget tests; local `flutter analyze` clean at foundation time
-- [ ] IL-01 correction in progress: this documentation set, TARAWAH `main`-based workflow, removal of the GitHub Actions workflow (D2); `develop` preserved frozen, PR #1 handled per D1
+- [x] IL-01 correction merged into `main`: this documentation set, TARAWAH `main`-based workflow, removal of the GitHub Actions workflow (D2); `develop` preserved frozen, PR #1 closure per D1 remains a separate pending lead decision
 
 ## V0.1 — Prototype
 
@@ -16,7 +16,7 @@ Design System + shared UI components (عزام) and clickable prototype screens 
 
 ## V0.5 — Private Alpha
 
-Backend decision gate first (IL-23: Supabase evaluated as first candidate on cost/security/scale/access — D4; no backend project before that decision), local-storage/sync strategy (IL-24), then real accounts, sport profile, exercise library, workout logging, nutrition (calories/macros, food search & logging), weight/measurements and basic progress for a closed alpha group.
+Backend decision gate first (IL-23: Supabase evaluated as first candidate on cost/security/scale/access — D4; no backend project before that decision), local-storage/sync strategy (IL-24), then real accounts, sport profile, exercise library, workout logging, nutrition (calories/macros, food search & logging), weight/measurements and basic progress for a closed alpha group. Domain correctness (BMR/TDEE assumptions, food/exercise content, progress indicators) will be reviewed and accepted by خالد مقبل upon joining before publish/acceptance — until then the content publish gate stays closed; عزام أحمد will be the named backup execution member once joined (see `TEAM_PERFORMANCE_AND_BACKUP_POLICY.md`).
 
 ## V0.9 — Closed Beta
 
