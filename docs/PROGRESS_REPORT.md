@@ -1,6 +1,6 @@
 # Progress Report
 
-Last updated: IL-01 execution (documentation/workflow correction). Development is local-first; GitHub is the catalog/remote only. No GitHub Actions in the current stage.
+Last updated: PR #2 merged into `main`; GitHub catalog created (IL-04 — remains open until this governance update merges); team-governance documents updated locally for the lead to commit/push/review. عزام أحمد and خالد مقبل have not joined yet; عبدالرحمن الزبيدي is currently the sole active member preparing foundations. Development is local-first; GitHub is the catalog/remote only. No GitHub Actions in the current stage.
 
 ## Implemented (foundation, pre-existing)
 
@@ -10,15 +10,15 @@ Last updated: IL-01 execution (documentation/workflow correction). Development i
 - Placeholder foundation screens (splash, home, settings) — scaffolding to be replaced by عزام أحمد's production UI per feature.
 - Placeholder folders only for future areas (`supabase/`, `apps/admin_web/`, feature modules): no backend, admin web, or feature logic exists yet, and none is claimed.
 
-## IL-01 — Foundation workflow & documentation correction (this branch)
+## IL-01 — Foundation workflow & documentation correction (completed — merged via PR #2)
 
-Branch: `feature/IL-01-foundation-workflow-correction` → PR into `main` (report before any merge).
+Branch was `feature/IL-01-foundation-workflow-correction` → merged into `main` via PR #2.
 
 - Corrected the eight project documents: `ARCHITECTURE.md`, `DEVELOPMENT_GUIDE.md`, `GIT_WORKFLOW.md`, `ROADMAP.md` (corrected) and `TEAM_RESPONSIBILITIES.md`, `DEVELOPMENT_PHASES.md`, `PROGRESS_REPORT.md`, `UI_DEVELOPMENT_GUIDE.md` (created); plus `README.md` summary and the PR template.
 - Workflow is now TARAWAH-style: sync latest `main`, one dedicated branch per Issue, PR into `main`, lead review. `develop` is preserved frozen (not used/merged/deleted).
 - Removed `.github/workflows/flutter_ci.yml` (D2): no GitHub Actions in the current stage; checks are local.
 - Approved decisions recorded: D1 PR #1 disposition, D4 Supabase-first-candidate evaluation (no backend before IL-23), D5 file-based basic content management for V1.0, D6 water tracking deferred to V1.1, D7 no assignees/dates yet, D9 JSON export + real deletion with provider-dependent backup wording, D10 version number untouched for now.
-- PR #1 (`develop → main`) is **not** merged or closed by IL-01. Per D1 it is closed without merging only **after** IL-01 merges into `main` and a check confirms no useful documentation is lost — that is a separate, later step.
+- PR #1 (`develop → main`) was not merged or closed by IL-01 (now merged). Per D1, closing PR #1 without merging remains a separate pending lead decision, after confirming no useful documentation is lost.
 
 ## Local verification for IL-01
 
@@ -31,10 +31,17 @@ Run in `apps/mobile/` on the IL-01 branch:
 
 No Dart code was changed by IL-01 (documentation/workflow only), so formatting/analysis/test results reflect the unchanged foundation code.
 
+## Catalog & governance update (after IL-01 merge)
+
+- Product reference read in full: `IronLife_Project_Report_AR_Final.pdf` (25 pages) and compared with the approved roadmap/decisions D1–D10. Material differences resolved in favor of the newer project decisions: no mandatory `develop`/CI workflow (PDF proposed staging+CI), V1.0 split into V0.1/V0.5/V0.9/V1.0, basic file-based content management instead of a full Admin Web in V1.0, water deferred to V1.1, Supabase treated as first candidate to evaluate (no project before IL-23), and خالد مقبل added as Fitness Domain Specialist (PDF roles were proposals, including a contradictory "2 developers" summary vs the named 3-member team).
+- GitHub catalog created on `user-hasan/ironlife`: **11 Milestones** (MS-01…MS-11), **24 project Labels** created (member/type/priority/status/role/backup/contribution; GitHub defaults untouched), **50 Issues IL-01…IL-50** (GitHub #3–#52). Assignees intentionally empty (GitHub usernames unverified); real names, backup owner, reviewer, dependencies, branch, acceptance criteria and the 100-point evaluation rule are written in every Issue body.
+- Distribution (planned roles, effective upon joining — neither has joined yet): عبدالرحمن الزبيدي technical primary (foundation/backend/integration/testing/releases), عزام أحمد UI primary (26 Issues) and named Backup Execution Owner on non-UI Issues, خالد مقبل domain primary for content standards (IL-26) and domain reviewer/approver on nutrition, progress, training-content and content-management Issues. Policy: `TEAM_PERFORMANCE_AND_BACKUP_POLICY.md` (local update pending lead commit/push/PR).
+- Transparency: this governance document update is prepared **locally only** on branch `feature/IL-04-github-catalog-governance`; the lead personally commits, pushes and merges per protocol. Nothing here claims the updated docs are on `main` until that happens.
+
 ## Not started
 
-- IL-02…IL-04 (structure/app-shell verification closure, GitHub catalog creation) — only after IL-01 is reviewed.
-- All feature, design-system, backend and release tasks (IL-05…IL-50) — planned, not implemented.
+- Execution of IL-02…IL-50 (verification closures, design system, features, backend) — planned in the catalog, not implemented.
+- PR #1 still open, untouched by catalog creation; its D1 close-without-merge step remains a separate decision after IL-01 (now merged) — not executed in this update.
 
 ## Backup
 

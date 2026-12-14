@@ -77,9 +77,9 @@ git commit -m "docs: correct foundation workflow documentation"
 ### 4. Push the branch and open a PR into `main`
 
 ```bash
-git push -u origin feature/IL-01-foundation-workflow-correction
-gh pr create --base main --head feature/IL-01-foundation-workflow-correction \
-  --title "docs: IL-01 correct foundation workflow" \
+git push -u origin feature/IL-XX-short-task-name
+gh pr create --base main --head feature/IL-XX-short-task-name \
+  --title "<type>: IL-XX <task title>" \
   --body "Summary, local check evidence, screenshots/video for UI work."
 ```
 
@@ -91,8 +91,12 @@ gh pr create --base main --head feature/IL-01-foundation-workflow-correction \
 ```bash
 git switch main
 git pull origin main
-git branch -d feature/IL-01-foundation-workflow-correction
+git branch -d feature/IL-XX-short-task-name
 ```
+
+## Backup Execution & Evaluation (عزام الاحتياطي)
+
+Every Issue names a Primary Owner and, when that is not عزام أحمد, names him Backup Owner. Backup execution is activated only by the project lead with a documented trigger on the Issue (unavailability, missed agreed date without progress, blocker, unresponsiveness, or Milestone risk) — never silently. The backup then continues on the **same Issue branch** after coordinating with the primary owner, and completed rescue work is recorded with the 100-point evaluation (actual executor credited) per `TEAM_PERFORMANCE_AND_BACKUP_POLICY.md`. The executor is never their own reviewer: if backup execution is activated, review moves to the lead/third member. Apply the `contribution:rescue` label only after a rescue is actually completed and reviewed.
 
 ## Safety Rules
 
