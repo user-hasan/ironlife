@@ -16,7 +16,7 @@ Design System + shared UI components (عزام) and clickable prototype screens 
 
 ## V0.5 — Private Alpha
 
-Backend decision gate first (IL-23: Supabase evaluated as first candidate on cost/security/scale/access — D4; no backend project before that decision), local-storage/sync strategy (IL-24), then real accounts, sport profile, exercise library, workout logging, nutrition (calories/macros, food search & logging), weight/measurements and basic progress for a closed alpha group. Domain correctness (BMR/TDEE assumptions, food/exercise content, progress indicators) will be reviewed and accepted by خالد مقبل upon joining before publish/acceptance — until then the content publish gate stays closed; عزام أحمد will be the named backup execution member once joined (see `TEAM_PERFORMANCE_AND_BACKUP_POLICY.md`).
+Backend decision gate first (IL-23: Supabase evaluated as first candidate on cost/security/scale/access — D4; no backend project before that decision), local-storage/sync strategy (IL-24), then real accounts, sport profile, exercise library, workout logging, nutrition (calories/macros, food search & logging), weight/measurements and basic progress for a closed alpha group. Domain correctness (BMR/TDEE assumptions, food/exercise content, progress indicators) requires qualified domain review before publish/acceptance — the content publish gate stays closed until such review is available; عزام أحمد will be the named backup execution member once joined, including transferred domain/content tasks (see `TEAM_PERFORMANCE_AND_BACKUP_POLICY.md`).
 
 ## V0.9 — Closed Beta
 

@@ -1,8 +1,8 @@
 # Development Phases & Milestones
 
-Catalog method (TARAWAH-style): GitHub hosts Milestones, Issues (IL-01…IL-50), Labels, dependencies, acceptance criteria and progress. Development itself is local; every Issue has its own `feature/IL-XX-<slug>` branch and a PR into `main`. No dates are set on Milestones until a realistic schedule exists (D7). GitHub usernames are unverified, so Assignees stay empty and real names/roles are written in each Issue body.
+Catalog method (TARAWAH-style): GitHub hosts Milestones, Issues (IL-01…IL-50), Labels, dependencies, acceptance criteria and progress. Development itself is local; every Issue has its own `feature/IL-XX-<slug>` branch and a PR into `main`. No dates are set on Milestones until a realistic schedule exists (D7). Assignees reflect verified GitHub accounts (`user-hasan`, `azam-az`); real names/roles are also written in each Issue body.
 
-Team coverage in every Milestone (once joined): **عزام أحمد** will be present as Primary Owner (UI milestones) or named **Backup Execution Owner** (all other Issues) per `TEAM_PERFORMANCE_AND_BACKUP_POLICY.md`; **خالد مقبل** will be the fitness-domain owner/reviewer for nutrition, progress, training-content and content-acceptance work. Neither has joined yet — عبدالرحمن الزبيدي is currently the sole active member preparing the technical foundations, with no UI execution assigned to absent members. Evaluation is 100 points per completed Issue for the actual executor (quality 35, acceptance 25, timing after takeover 15, tests/docs 15, collaboration/handover 10).
+Team coverage in every Milestone (once joined): **عزام أحمد** will be present as Primary Owner (UI milestones) or named **Backup Execution Owner** (all other Issues) per `TEAM_PERFORMANCE_AND_BACKUP_POLICY.md`, including transferred domain/content tasks. He has not joined yet — عبدالرحمن الزبيدي is currently the sole active member preparing the technical foundations, with no UI execution assigned to absent members. Evaluation is 100 points per completed Issue for the actual executor (quality 35, acceptance 25, timing after takeover 15, tests/docs 15, collaboration/handover 10).
 
 ## Releases
 
@@ -24,13 +24,13 @@ Team coverage in every Milestone (once joined): **عزام أحمد** will be pr
 | MS-02 Design System & Visual Identity (V0.1) | IL-05…IL-10 | عزام | Tokens + UI Guide approved |
 | MS-03 Shared UI Components (V0.1) | IL-11…IL-16 | عزام | Component set with RTL/LTR + responsive rules |
 | MS-04 Prototype Screens (V0.1) | IL-17…IL-22 | عزام | Clickable core-loop prototype, mock data only |
-| MS-05 Backend & Data Gate (V0.5) | IL-23…IL-26 | عبدالرحمن + خالد (content/domain foundation IL-26) + عزام backup | **Backend decision ADR approved before any real data integration** (Supabase = first candidate to evaluate on cost/security/scale/access, not a preconcluded choice — D4); local-storage/sync strategy; content catalog foundation with domain review standards |
-| MS-06 Private Alpha Core (V0.5) | IL-27…IL-38 | عبدالرحمن (integration) + عزام (nutrition/progress/profile/settings UIs + backup) + خالد (domain acceptance: BMR/TDEE, foods, measurements, training content) | Core loop functional for closed alpha testers |
-| MS-07 Closed Beta Completeness (V0.9) | IL-39…IL-46 | عزام (privacy/content UIs, localization & visual QA + backup) + عبدالرحمن (technical, iOS verification) + خالد (content/functional acceptance) | V1.0 scope complete in beta; privacy/deletion proven; iOS verified on a real Mac/Xcode (D8) |
+| MS-05 Backend & Data Gate (V0.5) | IL-23…IL-26 | عبدالرحمن + عزام (backup + transferred content/domain tasks incl. IL-26) | **Backend decision ADR approved before any real data integration** (Supabase = first candidate to evaluate on cost/security/scale/access, not a preconcluded choice — D4); local-storage/sync strategy; content catalog foundation with domain review standards |
+| MS-06 Private Alpha Core (V0.5) | IL-27…IL-38 | عبدالرحمن (integration) + عزام (nutrition/progress/profile/settings UIs + backup + transferred domain acceptance: BMR/TDEE, foods, measurements, training content) | Core loop functional for closed alpha testers |
+| MS-07 Closed Beta Completeness (V0.9) | IL-39…IL-46 | عزام (privacy/content UIs, localization & visual QA + backup + transferred content/functional acceptance) + عبدالرحمن (technical, iOS verification) | V1.0 scope complete in beta; privacy/deletion proven; iOS verified on a real Mac/Xcode (D8) |
 | MS-08 Public Release (V1.0) | IL-47…IL-50 | عبدالرحمن + عزام (store assets) | Signed/store-ready release with rollback notes |
-| MS-09 Post-launch Enhancements (V1.1–V1.5) | To be broken down when activated | Mixed (عزام backup + خالد domain when broken down) | Scoped per minor release |
+| MS-09 Post-launch Enhancements (V1.1–V1.5) | To be broken down when activated | Mixed (عزام backup/transferred domain when broken down) | Scoped per minor release |
 | MS-10 AI & Ecosystem (V2.0) | To be broken down when activated | Mixed (عزام backup when broken down) | Separate decisions (AI safety/cost, payments, moderation) |
-| MS-11 Clubs, Devices, Health & Expansion (V3.0) | To be broken down when activated | Mixed (عزام backup + خالد domain when broken down) | Partner/device integration requirements |
+| MS-11 Clubs, Devices, Health & Expansion (V3.0) | To be broken down when activated | Mixed (عزام backup/transferred domain when broken down) | Partner/device integration requirements |
 
 ## V1.0 Scope Boundary
 

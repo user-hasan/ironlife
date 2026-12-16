@@ -29,7 +29,7 @@ A minor delay or a solvable blocker is **not** enough: document the state first,
 1. Lead records the activation reason as an Issue comment (see template below).
 2. Azzam executes on the same Issue branch (`feature/IL-XX-<slug>`) after pulling the latest `main` and coordinating with the primary owner/lead; separate competing branches for the same Issue are not created.
 3. The PR/evidence remains linked to the same Issue. Apply `contribution:rescue` only when the rescue work is complete and reviewed.
-4. **The executor is never their own reviewer.** When backup execution is activated, review moves away from the executor (to the lead, plus خالد مقبل for domain acceptance where relevant) — including when the named reviewer in the Issue body was the backup owner. The lead's merge approval is separate from executor self-approval.
+4. **The executor is never their own reviewer.** When backup execution is activated, review moves away from the executor (to the lead, plus a non-executor domain reviewer where relevant) — including when the named reviewer in the Issue body was the backup owner. The lead's merge approval is separate from executor self-approval.
 
 ## Evaluation — 100 Points Per Completed Issue
 
