@@ -1,58 +1,79 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:video_player/video_player.dart';
 
-import 'package:ironlife/app/localization/l10n/app_localizations.dart';
 import 'package:ironlife/app/routes/app_router.dart';
-import 'package:ironlife/core/constants/app_constants.dart';
 
-/// Foundation splash screen. Real onboarding flow will replace this
-/// in the onboarding feature.
-class SplashScreen extends StatelessWidget {
+/// Foundation splash screen playing the 6-second IRONLIFE logo animation.
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
+  State<SplashScreen> createState() => _SplashScreenState();
+}
 
+class _SplashScreenState extends State<SplashScreen> {
+  static const Duration _splashDuration = Duration(seconds: 6);
+  static const String _logoVideoAsset =
+      'assets/animations/logo_animation_IRONLIFE.mp4';
+
+  late final VideoPlayerController _controller;
+  Timer? _navigationTimer;
+  bool _isVideoReady = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = VideoPlayerController.asset(_logoVideoAsset);
+    _initVideo();
+    _navigationTimer = Timer(_splashDuration, _navigateToHome);
+  }
+
+  Future<void> _initVideo() async {
+    try {
+      await _controller.initialize();
+      await _controller.setLooping(false);
+      await _controller.play();
+      if (mounted) {
+        setState(() {
+          _isVideoReady = true;
+        });
+      }
+    } catch (_) {
+      // Fallback to static logo if video platform channel is unavailable (e.g. tests).
+    }
+  }
+
+  void _navigateToHome() {
+    if (!mounted) return;
+    context.go(AppRoutes.home);
+  }
+
+  @override
+  void dispose() {
+    _navigationTimer?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppConstants.maxContentWidth,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.fitness_center,
-                    size: 56,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    l10n.appTitle,
-                    style: Theme.of(context).textTheme.displayLarge,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.splashTagline,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 32),
-                  FilledButton(
-                    onPressed: () => context.go(AppRoutes.home),
-                    child: Text(l10n.continueLabel),
-                  ),
-                ],
+      backgroundColor: Colors.black,
+      body: Center(
+        child: _isVideoReady
+            ? AspectRatio(
+                aspectRatio: _controller.value.aspectRatio,
+                child: VideoPlayer(_controller),
+              )
+            : Image.asset(
+                'assets/icons/app_icon.jpg',
+                width: 160,
+                height: 160,
+                fit: BoxFit.contain,
               ),
-            ),
-          ),
-        ),
       ),
     );
   }
