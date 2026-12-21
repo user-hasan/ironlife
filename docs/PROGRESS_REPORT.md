@@ -55,8 +55,13 @@ Adopted from the IRONLIFE V1 49-screen reference board (RED & BLACK) before exec
 
 ## Not started
 
-- Execution of IL-02…IL-50 (verification closures, design system, features, backend) — planned in the catalog, not implemented.
-- PR #1 still open, untouched by catalog creation; its D1 close-without-merge step remains a separate decision after IL-01 (now merged) — not executed in this update.
+- Execution of IL-05…IL-50 (design system, features, backend) — planned in the catalog, ready to start now that the Foundation phase (IL-01…IL-04) is closed.
+
+## Foundation Phase Closure (2026-12-21)
+
+- **IL-02 & IL-03 (Technical Verification):** Completed and verified (`flutter analyze` clean, `flutter test` passing, app icon & 6s logo animation splash integrated).
+- **D1 (PR #1):** Lead approved closing PR #1 (`develop → main`) without merging.
+- **Status:** Foundation phase is **closed**. Ready for UI execution (`IL-05`…).
 
 ## Backup
 
