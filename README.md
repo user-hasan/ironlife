@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="apps/mobile/assets/icons/app_icon.jpg" alt="IRONLIFE App Icon" width="120" style="border-radius: 24px;" />
+</p>
+
 # IRONLIFE
 
 **Smart Fitness & Training Platform**
@@ -111,6 +115,7 @@ Full commands: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md).
 
 ## Current Development Status
 
-- ✅ Repository structure and Flutter foundation (Riverpod, go_router, Material 3 theme, EN/AR localization, splash + placeholder home + foundation settings).
+- ✅ Repository structure and Flutter foundation (Riverpod, go_router, Material 3 theme, EN/AR localization, app icon, dark native + Flutter splash screen, placeholder home + foundation settings).
+- ✅ Foundation phase (`IL-01`…`IL-04`) **closed** (technical verification completed, PR #1 closure approved under D1).
 - ✅ Local checks: `dart format`, `flutter analyze`, `flutter test` (run locally; no GitHub Actions in the current stage).
-- ⏳ Feature modules, backend (decision-gated, IL-23), local storage/sync, admin web: **planned, not implemented**. Roadmap: V0.1 Prototype → V0.5 Private Alpha → V0.9 Closed Beta → V1.0 Public Release → V1.1–V1.5 → V2.0 → V3.0 (see `docs/ROADMAP.md`).
+- ⏳ Feature modules (`IL-05`…), backend (decision-gated, IL-23), local storage/sync, admin web: **planned, not implemented**. Roadmap: V0.1 Prototype → V0.5 Private Alpha → V0.9 Closed Beta → V1.0 Public Release → V1.1–V1.5 → V2.0 → V3.0 (see `docs/ROADMAP.md`).
