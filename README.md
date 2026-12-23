@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/mobile/assets/icons/app_icon.jpg" alt="IRONLIFE App Icon" width="120" style="border-radius: 24px;" />
+  <img src="docs/assets/ironlife_banner.jpg" alt="IRONLIFE Banner" width="100%" />
 </p>
 
 # IRONLIFE
